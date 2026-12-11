@@ -21,4 +21,8 @@ abstract final class Env {
   );
 
   static bool get isProduction => appEnv == 'production';
+
+  /// Use the in-app mock chat instead of the backend's AI, e.g. for UI work
+  /// without a server: `--dart-define=USE_MOCK_CHAT=true`.
+  static const bool useMockChat = bool.fromEnvironment('USE_MOCK_CHAT');
 }

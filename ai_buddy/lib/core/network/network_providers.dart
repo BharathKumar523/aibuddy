@@ -7,6 +7,7 @@ import 'package:ai_buddy/core/config/env.dart';
 import 'package:ai_buddy/core/network/api_client.dart';
 import 'package:ai_buddy/core/network/interceptors/auth_interceptor.dart';
 import 'package:ai_buddy/core/network/interceptors/logging_interceptor.dart';
+import 'package:ai_buddy/core/network/sse/sse_client.dart';
 import 'package:ai_buddy/core/session/unauthorized_signal.dart';
 import 'package:ai_buddy/core/storage/storage_providers.dart';
 
@@ -39,4 +40,13 @@ final dioProvider = Provider<Dio>((ref) {
 final apiClientProvider = Provider<ApiClient>(
   (ref) => ApiClient(ref.watch(dioProvider)),
   name: 'apiClientProvider',
+);
+
+/// Server-Sent Events over the same Dio instance (base URL, auth, logging).
+final sseClientProvider = Provider<SseClient>(
+  (ref) => SseClient(
+    ref.watch(dioProvider),
+    onUnauthorized: ref.watch(unauthorizedSignalProvider).notify,
+  ),
+  name: 'sseClientProvider',
 );
